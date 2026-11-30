@@ -19,7 +19,7 @@ children: std.StringArrayHashMapUnmanaged(FsNode) = .empty,
 
 pub fn init(allocator: std.mem.Allocator, name: []const u8, entry: *const PartEntry) *@This() {
     const this = allocator.create(@This()) catch @import("root").oom_panic();
-    const name_copy = allocator.dupeZ(u8, name) catch @import("root").oom_panic();
+    const name_copy = allocator.dupeSentinel(u8, name, 0) catch @import("root").oom_panic();
     this.* = .{
         .name = name_copy,
         .partition_entry = entry,

@@ -43,7 +43,7 @@ pub fn analyze(sector: []u8, entry: *DiskEntry) !void {
                 .start_sector = i.first_sector,
                 .end_sector = i.last_sector,
                 .global_identifier = guidbuf.ptr,
-                .readable_name = allocator.dupeZ(u8, &namebuf) catch @import("root").oom_panic(),
+                .readable_name = allocator.dupeSentinel(u8, &namebuf, 0) catch @import("root").oom_panic(),
             }) catch @import("root").oom_panic();
         }
     }

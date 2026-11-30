@@ -159,7 +159,7 @@ const BootSector = packed struct {
     // FAT32 Extended (0x)
 
     pub fn oem_name(s: *const @This()) []const u8 {
-        return std.mem.trimRight(u8, std.mem.asBytes(&s._oem_name), &.{0x20});
+        return std.mem.trimEnd(u8, std.mem.asBytes(&s._oem_name), &.{0x20});
     }
 
     pub fn total_sectors(s: *const @This()) usize {

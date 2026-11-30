@@ -2,7 +2,7 @@ const std = @import("std");
 const core = @import("core.zig");
 const root = @import("root.zig");
 
-const Writer = std.io.Writer;
+const Writer = std.Io.Writer;
 
 pub var LogInfoWriter: Writer = .{
     .buffer = &.{},

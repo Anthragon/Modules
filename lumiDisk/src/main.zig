@@ -75,7 +75,7 @@ fn append_device(
         .global_identifier = null,
     };
     if (devtype != null) {
-        const copy = allocator.dupeZ(u8, std.mem.sliceTo(devtype.?, 0)) catch @import("root").oom_panic();
+        const copy = allocator.dupeSentinel(u8, std.mem.sliceTo(devtype.?, 0), 0) catch @import("root").oom_panic();
         entry.type = copy;
     }
 

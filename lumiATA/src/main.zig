@@ -159,6 +159,6 @@ fn getIndex(channel: Channel, device: Device) usize {
 
 pub fn panic(msg: []const u8, _: ?*std.builtin.StackTrace, _: ?usize) noreturn {
     var buf: [128]u8 = undefined;
-    const str = std.fmt.bufPrintZ(&buf, "{s}", .{msg}) catch unreachable;
+    const str = std.fmt.bufPrintSentinel(&buf, "{s}", .{msg}, 0) catch unreachable;
     klib.kernel_panic(str);
 }

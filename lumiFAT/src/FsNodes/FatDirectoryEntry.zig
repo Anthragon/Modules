@@ -40,7 +40,7 @@ pub fn init_file(
     size: usize,
 ) *@This() {
     const this = allocator.create(@This()) catch @import("root").oom_panic();
-    const name_copy = allocator.dupeZ(u8, name) catch @import("root").oom_panic();
+    const name_copy = allocator.dupeSentinel(u8, name, 0) catch @import("root").oom_panic();
     this.* = .{
         .name = name_copy,
         .root = root,
@@ -59,7 +59,7 @@ pub fn init_dir(
     start_cluster: usize,
 ) *@This() {
     const this = allocator.create(@This()) catch @import("root").oom_panic();
-    const name_copy = allocator.dupeZ(u8, name) catch @import("root").oom_panic();
+    const name_copy = allocator.dupeSentinel(u8, name, 0) catch @import("root").oom_panic();
     this.* = .{
         .name = name_copy,
         .root = root,
@@ -136,7 +136,7 @@ pub fn load_children(s: *@This(), alloc: std.mem.Allocator) void {
             @memcpy(buf_u8[str_idx + 22 ..], buf_entry[0x1C..0x20]); // 2 chars, 4  bytes
         } else { // Is valid entry
 
-            if (std.mem.eql(u8, std.mem.trimRight(u8, &entry.name, " "), ".") or std.mem.eql(u8, std.mem.trimRight(u8, &entry.name, " "), "..")) continue;
+            if (std.mem.eql(u8, std.mem.trimEnd(u8, &entry.name, " "), ".") or std.mem.eql(u8, std.mem.trimEnd(u8, &entry.name, " "), "..")) continue;
 
             var long_name: ?[]u8 = null;
 
