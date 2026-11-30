@@ -1,6 +1,8 @@
 const std = @import("std");
 pub fn build(b: *std.Build) void {
 
+    _ = b.option(std.Target.Cpu.Arch, "tarch", "Target archtecture");
+    _ = b.option(bool, "builtin", "activates builtin mode");
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 

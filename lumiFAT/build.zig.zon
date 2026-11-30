@@ -1,5 +1,6 @@
 .{
     .name = .lumiFAT,
+    .fingerprint = 0x5c6a7433071fd844,
     .version = "0.0.0",
 
     .dependencies = .{},
