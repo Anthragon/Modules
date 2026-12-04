@@ -6,7 +6,7 @@ pub fn build(b: *std.Build) void {
 
     const builtin = b.option(bool, "builtin", "activates builtin mode") orelse false;
 
-    const kernel_lib = b.dependency("kernel", .{}).module("lib");
+    const kernel_lib = b.dependency("kernel", .{ .optimize = optimize }).module("lib");
 
     const core = b.addModule("klib", .{
         .root_source_file = b.path("src/root.zig"),

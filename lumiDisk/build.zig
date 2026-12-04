@@ -35,7 +35,7 @@ pub fn build(b: *std.Build) void {
     }
     const target = b.resolveTargetQuery(core_target);
 
-    const klib = b.dependency("klib", .{ .builtin = builtin }).module("klib");
+    const klib = b.dependency("klib", .{ .builtin = builtin, .optimize = optimize }).module("klib");
 
     const core = b.addModule("lumiDisk", .{
         .root_source_file = b.path("src/main.zig"),
